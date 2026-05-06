@@ -1,0 +1,1694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>RentFlow Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+-webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+width:100%;
+height:100%;
+overflow:hidden;
+font-family:'Inter',sans-serif;
+background:#000;
+}
+
+body{
+position:fixed;
+inset:0;
+}
+
+.app{
+width:100vw;
+height:100vh;
+overflow:hidden;
+position:relative;
+}
+
+/* ====================== */
+/* SLIDER */
+/* ====================== */
+
+.slider{
+width:400vw;
+height:100vh;
+display:flex;
+transition:transform .38s cubic-bezier(.22,.9,.24,1);
+}
+
+.page{
+width:100vw;
+height:100vh;
+flex-shrink:0;
+overflow-y:auto;
+-webkit-overflow-scrolling:touch;
+}
+
+.page::-webkit-scrollbar{
+display:none;
+}
+
+/* ====================== */
+/* PAYMENT */
+/* ====================== */
+
+.payment-page{
+background:#f3f3f3;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:18px;
+}
+
+.payment-card{
+width:100%;
+max-width:440px;
+background:#f7f7f7;
+border-radius:42px;
+padding:24px 18px 18px;
+}
+
+.amount{
+font-size:92px;
+font-weight:800;
+letter-spacing:-5px;
+text-align:center;
+color:#000;
+margin-bottom:20px;
+}
+
+.keypad{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:14px;
+}
+
+.key{
+height:76px;
+border-radius:26px;
+background:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:36px;
+font-weight:500;
+color:#000;
+}
+
+.key:active{
+transform:scale(.96);
+}
+
+.continue{
+margin-top:18px;
+height:82px;
+border-radius:30px;
+background:#000;
+color:#fff;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:30px;
+font-weight:700;
+}
+
+/* ====================== */
+/* DASHBOARD */
+/* ====================== */
+
+.dashboard{
+background:#000;
+color:#fff;
+padding:18px;
+}
+
+.balance-card{
+width:100%;
+border-radius:36px;
+padding:30px 20px 20px;
+background:
+radial-gradient(circle at top,#141414,#050505 70%);
+}
+
+.balance-label{
+text-align:center;
+color:#8e8e8e;
+font-size:18px;
+margin-bottom:10px;
+}
+
+.balance{
+text-align:center;
+font-size:58px;
+font-weight:800;
+letter-spacing:-2px;
+}
+
+.deposit{
+margin-top:24px;
+height:84px;
+border-radius:24px;
+background:rgba(255,255,255,.04);
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+}
+
+.deposit span{
+font-size:34px;
+}
+
+.deposit-text{
+margin-top:4px;
+font-size:18px;
+}
+
+.rooms{
+margin-top:16px;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:14px;
+padding-bottom:24px;
+}
+
+.room{
+aspect-ratio:1;
+border-radius:26px;
+padding:18px;
+position:relative;
+overflow:hidden;
+}
+
+.room.gray{
+background:#1c1c1c;
+}
+
+.room.red{
+background:#2b0a0a;
+}
+
+.room.yellow{
+background:#2a2409;
+}
+
+.room.green{
+background:#09240f;
+}
+
+.status-dot{
+width:14px;
+height:14px;
+border-radius:50%;
+position:absolute;
+top:16px;
+right:16px;
+}
+
+.gray .status-dot{
+background:#7c7c7c;
+}
+
+.red .status-dot{
+background:#ff3b30;
+}
+
+.yellow .status-dot{
+background:#ffd60a;
+}
+
+.green .status-dot{
+background:#32d74b;
+}
+
+.room-name{
+font-size:18px;
+color:#bdbdbd;
+}
+
+.room-number{
+margin-top:12px;
+font-size:62px;
+font-weight:800;
+}
+
+.room-status{
+position:absolute;
+left:18px;
+bottom:18px;
+font-size:15px;
+color:#d0d0d0;
+}
+
+/* ====================== */
+/* ANALYTICS */
+/* ====================== */
+
+.analytics{
+background:#f3f3f3;
+padding:20px;
+color:#000;
+}
+
+.analytics-card{
+background:#fff;
+border-radius:34px;
+padding:24px;
+margin-bottom:18px;
+}
+
+.analytics-title{
+font-size:28px;
+font-weight:800;
+margin-bottom:20px;
+}
+
+.analytics-value{
+font-size:48px;
+font-weight:800;
+}
+
+.month-group{
+margin-top:28px;
+}
+
+.month-title{
+font-size:30px;
+font-weight:800;
+margin-bottom:8px;
+}
+
+.month-total{
+color:#777;
+margin-bottom:18px;
+font-size:18px;
+}
+
+.transaction{
+background:#fff;
+border-radius:28px;
+padding:18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+margin-bottom:14px;
+}
+
+.transaction-left{
+display:flex;
+gap:14px;
+align-items:center;
+}
+
+.transaction-icon{
+width:58px;
+height:58px;
+border-radius:50%;
+background:#f2f2f2;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+}
+
+.transaction-name{
+font-size:22px;
+font-weight:700;
+}
+
+.transaction-sub{
+margin-top:4px;
+color:#8f8f8f;
+}
+
+.transaction-price{
+font-size:26px;
+font-weight:800;
+}
+
+.transaction-time{
+margin-top:4px;
+color:#8d8d8d;
+text-align:right;
+}
+
+/* ====================== */
+/* ROOM PAGE */
+/* ====================== */
+
+.room-page{
+background:#000;
+color:#fff;
+padding:18px;
+}
+
+.back-btn{
+width:72px;
+height:72px;
+border-radius:24px;
+background:#151515;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:34px;
+}
+
+.room-header{
+margin-top:18px;
+padding:28px;
+border-radius:36px;
+background:#101010;
+}
+
+.room-title{
+font-size:48px;
+font-weight:800;
+}
+
+.room-sub{
+margin-top:10px;
+color:#8d8d8d;
+font-size:18px;
+}
+
+.info-card{
+margin-top:16px;
+border-radius:30px;
+background:#101010;
+padding:24px;
+}
+
+.info-title{
+font-size:28px;
+font-weight:800;
+margin-bottom:18px;
+}
+
+.input{
+width:100%;
+height:70px;
+border:none;
+outline:none;
+border-radius:22px;
+background:#1a1a1a;
+color:#fff;
+padding:0 18px;
+font-size:18px;
+margin-bottom:14px;
+}
+
+.save-btn{
+width:100%;
+height:76px;
+border-radius:28px;
+background:#fff;
+color:#000;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:24px;
+font-weight:700;
+}
+
+.room-transactions{
+margin-top:22px;
+}
+
+/* ====================== */
+/* SHEETS */
+/* ====================== */
+
+.overlay{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.55);
+opacity:0;
+pointer-events:none;
+transition:.3s;
+z-index:90;
+}
+
+.overlay.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.sheet{
+position:fixed;
+left:0;
+right:0;
+bottom:-100%;
+background:#fff;
+border-radius:36px 36px 0 0;
+transition:.45s cubic-bezier(.22,.9,.24,1);
+z-index:100;
+padding:22px;
+max-height:90vh;
+overflow-y:auto;
+}
+
+.sheet.show{
+bottom:0;
+}
+
+.drag{
+width:90px;
+height:6px;
+border-radius:999px;
+background:#d0d0d0;
+margin:0 auto 22px;
+}
+
+.sheet-title{
+font-size:34px;
+font-weight:800;
+color:#000;
+margin-bottom:20px;
+}
+
+.option{
+width:100%;
+height:74px;
+border-radius:24px;
+background:#f4f4f4;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:22px;
+font-weight:700;
+color:#000;
+margin-bottom:14px;
+transition:.18s ease;
+}
+
+.option.selected{
+background:#e8e8e8;
+transform:scale(.985);
+}
+
+/* ====================== */
+/* RECEIPT */
+/* ====================== */
+
+.receipt-box{
+background:#f5f5f5;
+border-radius:28px;
+padding:20px;
+}
+
+.receipt-row{
+display:flex;
+justify-content:space-between;
+margin-bottom:18px;
+}
+
+.receipt-label{
+color:#8f8f8f;
+}
+
+.receipt-value{
+font-weight:700;
+color:#000;
+}
+
+/* ====================== */
+/* SUCCESS */
+/* ====================== */
+
+.success{
+position:fixed;
+inset:0;
+background:#fff;
+z-index:120;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+opacity:0;
+pointer-events:none;
+transition:.35s;
+}
+
+.success.show{
+opacity:1;
+pointer-events:auto;
+}
+
+.success-circle{
+width:130px;
+height:130px;
+border-radius:50%;
+background:#32d74b;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:70px;
+color:#fff;
+}
+
+.success-amount{
+margin-top:26px;
+font-size:58px;
+font-weight:800;
+color:#000;
+}
+
+.home-bar{
+position:fixed;
+bottom:12px;
+left:50%;
+transform:translateX(-50%);
+width:140px;
+height:6px;
+border-radius:999px;
+background:rgba(255,255,255,.15);
+z-index:200;
+}
+
+</style>
+</head>
+<body>
+
+<div class="app">
+
+<div class="slider" id="slider">
+
+<!-- PAYMENT -->
+
+<div class="page payment-page">
+
+<div class="payment-card">
+
+<div class="amount" id="amount">
+₹0
+</div>
+
+<div class="keypad">
+
+<div class="key">1</div>
+<div class="key">2</div>
+<div class="key">3</div>
+
+<div class="key">4</div>
+<div class="key">5</div>
+<div class="key">6</div>
+
+<div class="key">7</div>
+<div class="key">8</div>
+<div class="key">9</div>
+
+<div class="key">.</div>
+<div class="key">0</div>
+<div class="key">⌫</div>
+
+</div>
+
+<div class="continue" id="continueBtn">
+Continue
+</div>
+
+</div>
+
+</div>
+
+<!-- DASHBOARD -->
+
+<div class="page dashboard">
+
+<div class="balance-card">
+
+<div class="balance-label">
+Monthly Collected
+</div>
+
+<div class="balance" id="monthlyCollected">
+₹0
+</div>
+
+<div class="deposit" id="depositBtn">
+
+<span>↓</span>
+
+<div class="deposit-text">
+Deposit
+</div>
+
+</div>
+
+</div>
+
+<div class="rooms" id="roomsContainer"></div>
+
+</div>
+
+<!-- ANALYTICS -->
+
+<div class="page analytics">
+
+<div class="analytics-card">
+
+<div class="analytics-title">
+Total Collected
+</div>
+
+<div class="analytics-value" id="analyticsTotal">
+₹0
+</div>
+
+</div>
+
+<div id="transactionsList"></div>
+
+</div>
+
+<!-- ROOM PAGE -->
+
+<div class="page room-page">
+
+<div class="back-btn" id="backBtn">
+←
+</div>
+
+<div class="room-header">
+
+<div class="room-title" id="roomPageTitle">
+Room 1
+</div>
+
+<div class="room-sub" id="roomPageStatus">
+Vacant
+</div>
+
+</div>
+
+<div class="info-card">
+
+<div class="info-title">
+Room Settings
+</div>
+
+<input class="input" id="roomNameInput" placeholder="Room Name">
+<input class="input" id="roomNumberInput" placeholder="Room Number">
+<input class="input" id="tenantInput" placeholder="Tenant Name">
+<input class="input" id="rentInput" placeholder="Monthly Rent">
+
+<div class="save-btn" id="saveRoomBtn">
+Save Room
+</div>
+
+</div>
+
+<div class="room-transactions" id="roomTransactions"></div>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay"></div>
+
+<!-- PAYMENT FLOW -->
+
+<div class="sheet" id="paymentSheet">
+
+<div class="drag"></div>
+
+<div class="sheet-title">
+Select Room
+</div>
+
+<div id="roomOptions"></div>
+
+<div id="methodArea" style="display:none;">
+
+<div class="sheet-title" style="margin-top:24px;">
+Payment Method
+</div>
+
+<div class="option method-option">
+Cash
+</div>
+
+<div class="option method-option">
+UPI
+</div>
+
+</div>
+
+</div>
+
+<!-- RECEIPT -->
+
+<div class="sheet" id="receiptSheet">
+
+<div class="drag"></div>
+
+<div class="sheet-title">
+Receipt
+</div>
+
+<div class="receipt-box" id="receiptContent"></div>
+
+</div>
+
+<!-- SUCCESS -->
+
+<div class="success" id="success">
+
+<div class="success-circle">
+✓
+</div>
+
+<div class="success-amount" id="successAmount">
+₹0
+</div>
+
+</div>
+
+<div class="home-bar"></div>
+
+<script>
+
+/* ====================== */
+/* DATABASE */
+/* ====================== */
+
+const rooms = [];
+
+for(let i=1;i<=11;i++){
+
+rooms.push({
+id:i,
+name:"Room",
+rent:0,
+paid:0,
+tenant:"",
+status:"gray"
+});
+
+}
+
+const transactions = [];
+
+/* ====================== */
+/* ELEMENTS */
+/* ====================== */
+
+const slider = document.getElementById("slider");
+const roomsContainer = document.getElementById("roomsContainer");
+const amount = document.getElementById("amount");
+const keys = document.querySelectorAll(".key");
+
+const continueBtn = document.getElementById("continueBtn");
+const paymentSheet = document.getElementById("paymentSheet");
+const overlay = document.getElementById("overlay");
+
+const roomOptions = document.getElementById("roomOptions");
+const methodArea = document.getElementById("methodArea");
+
+
+function playSuccessFeedback(){
+
+// vibration
+if(navigator.vibrate){
+navigator.vibrate([120,60,160]);
+}
+
+// success sound
+try{
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+function tone(freq,start,duration,volume){
+const osc = ctx.createOscillator();
+const gain = ctx.createGain();
+
+osc.type = "triangle";
+osc.frequency.setValueAtTime(freq,start);
+
+gain.gain.setValueAtTime(0.001,start);
+gain.gain.exponentialRampToValueAtTime(volume,start + 0.02);
+gain.gain.exponentialRampToValueAtTime(0.001,start + duration);
+
+osc.connect(gain);
+gain.connect(ctx.destination);
+
+osc.start(start);
+osc.stop(start + duration);
+}
+
+const now = ctx.currentTime;
+
+// premium success chime
+tone(520, now, 0.18, 0.12);
+tone(780, now + 0.12, 0.22, 0.14);
+tone(1040, now + 0.24, 0.28, 0.16);
+
+}catch(e){}
+}
+
+
+const success = document.getElementById("success");
+const successAmount = document.getElementById("successAmount");
+
+const receiptSheet = document.getElementById("receiptSheet");
+const receiptContent = document.getElementById("receiptContent");
+
+const monthlyCollected = document.getElementById("monthlyCollected");
+const analyticsTotal = document.getElementById("analyticsTotal");
+const transactionsList = document.getElementById("transactionsList");
+
+const roomPageTitle = document.getElementById("roomPageTitle");
+const roomPageStatus = document.getElementById("roomPageStatus");
+
+const roomNameInput = document.getElementById("roomNameInput");
+const roomNumberInput = document.getElementById("roomNumberInput");
+const tenantInput = document.getElementById("tenantInput");
+const rentInput = document.getElementById("rentInput");
+
+const roomTransactions = document.getElementById("roomTransactions");
+
+/* ====================== */
+/* STATE */
+/* ====================== */
+
+let current = 1;
+let paymentAmount = "0";
+let selectedRoom = null;
+let selectedMethod = null;
+let currentRoom = null;
+
+/* ====================== */
+/* SLIDER */
+/* ====================== */
+
+function updateSlider(){
+
+slider.style.transform =
+`translateX(-${current * 100}vw)`;
+
+}
+
+updateSlider();
+
+/* ====================== */
+/* SWIPE */
+/* ====================== */
+
+let startX = 0;
+let currentX = 0;
+
+document.addEventListener("touchstart",(e)=>{
+
+startX = e.touches[0].clientX;
+currentX = startX;
+
+},{passive:true});
+
+document.addEventListener("touchmove",(e)=>{
+
+currentX = e.touches[0].clientX;
+
+},{passive:true});
+
+document.addEventListener("touchend",()=>{
+
+if(current === 3) return;
+
+const diff = startX - currentX;
+
+if(Math.abs(diff) < 90) return;
+
+if(diff > 0 && current < 2){
+current++;
+}
+
+if(diff < 0 && current > 0){
+current--;
+}
+
+updateSlider();
+
+});
+
+/* ====================== */
+/* ROOM STATUS */
+/* ====================== */
+
+function updateRoomStatus(room){
+
+if(!room.tenant){
+
+room.status = "gray";
+return;
+
+}
+
+if(room.paid <= 0){
+
+room.status = "red";
+
+}else if(room.paid < room.rent){
+
+room.status = "yellow";
+
+}else{
+
+room.status = "green";
+
+}
+
+}
+
+/* ====================== */
+/* RENDER ROOMS */
+/* ====================== */
+
+function renderRooms(){
+
+rooms.sort((a,b)=>a.id-b.id);
+
+roomsContainer.innerHTML = "";
+
+rooms.forEach(room=>{
+
+updateRoomStatus(room);
+
+const div = document.createElement("div");
+
+div.className = `room ${room.status}`;
+
+div.innerHTML = `
+<div class="status-dot"></div>
+
+<div class="room-name">
+${room.name}
+</div>
+
+<div class="room-number">
+${room.id}
+</div>
+
+<div class="room-status">
+${room.tenant || "Vacant"}
+</div>
+`;
+
+div.onclick = ()=>{
+
+openRoomPage(room);
+
+};
+
+roomsContainer.appendChild(div);
+
+});
+
+}
+
+renderRooms();
+
+/* ====================== */
+/* ROOM PAGE */
+/* ====================== */
+
+function openRoomPage(room){
+
+currentRoom = room;
+
+roomPageTitle.innerText =
+`${room.name} ${room.id}`;
+
+roomPageStatus.innerText =
+room.tenant || "Vacant";
+
+roomNameInput.value = room.name;
+roomNumberInput.value = room.id;
+tenantInput.value = room.tenant;
+rentInput.value = room.rent;
+
+renderRoomTransactions(room);
+
+slider.style.transition = "none";
+
+current = 3;
+
+updateSlider();
+
+setTimeout(()=>{
+
+slider.style.transition =
+"transform .38s cubic-bezier(.22,.9,.24,1)";
+
+},10);
+
+}
+
+document.getElementById("backBtn").onclick = ()=>{
+
+slider.style.transition = "none";
+
+current = 1;
+
+updateSlider();
+
+setTimeout(()=>{
+
+slider.style.transition =
+"transform .38s cubic-bezier(.22,.9,.24,1)";
+
+},10);
+
+};
+
+document.getElementById("saveRoomBtn").onclick = ()=>{
+
+currentRoom.name =
+roomNameInput.value || "Room";
+
+currentRoom.id =
+Number(roomNumberInput.value) || currentRoom.id;
+
+currentRoom.tenant =
+tenantInput.value;
+
+currentRoom.rent =
+Number(rentInput.value) || 0;
+
+updateRoomStatus(currentRoom);
+
+renderRooms();
+
+/* FIX GLITCH */
+
+slider.style.transition = "none";
+
+current = 1;
+
+updateSlider();
+
+setTimeout(()=>{
+
+slider.style.transition =
+"transform .38s cubic-bezier(.22,.9,.24,1)";
+
+},10);
+
+};
+
+/* ====================== */
+/* ROOM TRANSACTIONS */
+/* ====================== */
+
+function renderRoomTransactions(room){
+
+roomTransactions.innerHTML = "";
+
+const title = document.createElement("div");
+
+title.className = "info-title";
+
+title.innerText = "Transactions";
+
+roomTransactions.appendChild(title);
+
+const roomTxns =
+transactions.filter(t=>t.room === room.id);
+
+roomTxns.forEach(txn=>{
+
+const div = document.createElement("div");
+
+div.style.background = "#151515";
+div.style.borderRadius = "28px";
+div.style.padding = "18px";
+div.style.display = "flex";
+div.style.alignItems = "center";
+div.style.justifyContent = "space-between";
+div.style.marginBottom = "14px";
+
+div.innerHTML = `
+<div style="
+display:flex;
+gap:14px;
+align-items:center;
+">
+
+<div style="
+width:58px;
+height:58px;
+border-radius:50%;
+background:#232323;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+">
+💸
+</div>
+
+<div>
+
+<div style="
+font-size:22px;
+font-weight:700;
+color:#fff;
+">
+₹${txn.amount}
+</div>
+
+<div style="
+margin-top:4px;
+color:#8f8f8f;
+">
+${txn.method}
+</div>
+
+</div>
+
+</div>
+
+<div style="
+color:#8d8d8d;
+">
+${txn.time}
+</div>
+`;
+
+div.onclick = ()=>{
+
+generateReceipt(txn);
+
+};
+
+roomTransactions.appendChild(div);
+
+});
+
+}
+
+/* ====================== */
+/* PAYMENT */
+/* ====================== */
+
+function updateAmount(){
+
+amount.innerText =
+"₹" + paymentAmount;
+
+}
+
+keys.forEach(key=>{
+
+key.addEventListener("click",()=>{
+
+const value = key.innerText;
+
+if(value === "⌫"){
+
+paymentAmount =
+paymentAmount.slice(0,-1);
+
+if(paymentAmount.length === 0){
+paymentAmount = "0";
+}
+
+updateAmount();
+
+return;
+
+}
+
+if(paymentAmount.replace(/\D/g,'').length >= 5){
+return;
+}
+
+if(value === "." && paymentAmount.includes(".")){
+return;
+}
+
+if(paymentAmount === "0" && value !== "."){
+
+paymentAmount = value;
+
+}else{
+
+paymentAmount += value;
+
+}
+
+updateAmount();
+
+});
+
+});
+
+/* ====================== */
+/* CONTINUE */
+/* ====================== */
+
+continueBtn.onclick = ()=>{
+
+if(paymentAmount === "0") return;
+
+buildRoomOptions();
+
+openSheet(paymentSheet);
+
+};
+
+/* ====================== */
+/* ROOM OPTIONS */
+/* ====================== */
+
+function buildRoomOptions(){
+
+roomOptions.innerHTML = "";
+
+methodArea.style.display = "none";
+
+selectedRoom = null;
+selectedMethod = null;
+
+rooms.forEach(room=>{
+
+const option = document.createElement("div");
+
+option.className = "option";
+
+option.innerText =
+`${room.name} ${room.id}`;
+
+option.onclick = ()=>{
+
+selectedRoom = room;
+
+roomOptions.innerHTML = "";
+
+const selectedDiv =
+document.createElement("div");
+
+selectedDiv.className =
+"option selected";
+
+selectedDiv.innerText =
+`${room.name} ${room.id}`;
+
+roomOptions.appendChild(selectedDiv);
+
+methodArea.style.display =
+"block";
+
+};
+
+roomOptions.appendChild(option);
+
+});
+
+}
+
+/* ====================== */
+/* METHODS */
+/* ====================== */
+
+document.querySelectorAll(".method-option")
+.forEach(btn=>{
+
+btn.onclick = ()=>{
+
+selectedMethod = btn.innerText;
+
+document
+.querySelectorAll(".method-option")
+.forEach(b=>b.classList.remove("selected"));
+
+btn.classList.add("selected");
+
+completePayment();
+
+};
+
+});
+
+/* ====================== */
+/* COMPLETE PAYMENT */
+/* ====================== */
+
+function completePayment(){
+
+if(!selectedRoom) return;
+if(!selectedMethod) return;
+
+selectedRoom.paid +=
+Number(paymentAmount);
+
+updateRoomStatus(selectedRoom);
+
+const now = new Date();
+
+const month =
+now.toLocaleString("default",{month:"long"});
+
+const year =
+now.getFullYear();
+
+const transaction = {
+
+id:"TXN" + Date.now(),
+
+room:selectedRoom.id,
+
+roomName:selectedRoom.name,
+
+tenant:selectedRoom.tenant,
+
+amount:paymentAmount,
+
+method:selectedMethod,
+
+month:month,
+
+year:year,
+
+date:now.toLocaleDateString(),
+
+time:now.toLocaleTimeString()
+
+};
+
+transactions.unshift(transaction);
+
+renderRooms();
+renderTransactions();
+updateTotals();
+
+successAmount.innerText =
+"₹" + paymentAmount;
+
+success.classList.add("show");
+playSuccessFeedback();
+
+closeSheets();
+
+setTimeout(()=>{
+
+success.classList.remove("show");
+
+generateReceipt(transaction);
+
+},2500);
+
+paymentAmount = "0";
+
+updateAmount();
+
+}
+
+/* ====================== */
+/* RECEIPT */
+/* ====================== */
+
+function generateReceipt(txn){
+
+receiptContent.innerHTML = `
+<div class="receipt-row">
+<div class="receipt-label">
+Transaction ID
+</div>
+
+<div class="receipt-value">
+${txn.id}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Room
+</div>
+
+<div class="receipt-value">
+${txn.roomName} ${txn.room}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Tenant
+</div>
+
+<div class="receipt-value">
+${txn.tenant || "Vacant"}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Amount
+</div>
+
+<div class="receipt-value">
+₹${txn.amount}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Method
+</div>
+
+<div class="receipt-value">
+${txn.method}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Date
+</div>
+
+<div class="receipt-value">
+${txn.date}
+</div>
+</div>
+
+<div class="receipt-row">
+<div class="receipt-label">
+Time
+</div>
+
+<div class="receipt-value">
+${txn.time}
+</div>
+</div>
+`;
+
+openSheet(receiptSheet);
+
+}
+
+/* ====================== */
+/* TRANSACTIONS */
+/* ====================== */
+
+function renderTransactions(){
+
+transactionsList.innerHTML = "";
+
+const grouped = {};
+
+transactions.forEach(txn=>{
+
+const key =
+txn.month + " " + txn.year;
+
+if(!grouped[key]){
+grouped[key] = [];
+}
+
+grouped[key].push(txn);
+
+});
+
+Object.keys(grouped).forEach(monthKey=>{
+
+const txns = grouped[monthKey];
+
+let total = 0;
+
+txns.forEach(t=>{
+
+total += Number(t.amount);
+
+});
+
+const group = document.createElement("div");
+
+group.className = "month-group";
+
+group.innerHTML = `
+<div class="month-title">
+${monthKey}
+</div>
+
+<div class="month-total">
+₹${total} Collected
+</div>
+`;
+
+txns.forEach(txn=>{
+
+const div = document.createElement("div");
+
+div.className = "transaction";
+
+div.innerHTML = `
+<div class="transaction-left">
+
+<div class="transaction-icon">
+💸
+</div>
+
+<div>
+
+<div class="transaction-name">
+${txn.roomName} ${txn.room}
+</div>
+
+<div class="transaction-sub">
+${txn.method}
+</div>
+
+</div>
+
+</div>
+
+<div>
+
+<div class="transaction-price">
+₹${txn.amount}
+</div>
+
+<div class="transaction-time">
+${txn.time}
+</div>
+
+</div>
+`;
+
+/* FIX RECEIPT CLICK */
+
+div.addEventListener("click",(e)=>{
+
+e.stopPropagation();
+
+generateReceipt(txn);
+
+});
+
+group.appendChild(div);
+
+});
+
+transactionsList.appendChild(group);
+
+});
+
+}
+
+/* ====================== */
+/* TOTALS */
+/* ====================== */
+
+function updateTotals(){
+
+let total = 0;
+
+transactions.forEach(txn=>{
+
+total += Number(txn.amount);
+
+});
+
+monthlyCollected.innerText =
+"₹" + total;
+
+analyticsTotal.innerText =
+"₹" + total;
+
+}
+
+/* ====================== */
+/* SHEETS */
+/* ====================== */
+
+function openSheet(sheet){
+
+overlay.classList.add("show");
+
+sheet.classList.add("show");
+
+}
+
+function closeSheets(){
+
+overlay.classList.remove("show");
+
+paymentSheet.classList.remove("show");
+
+receiptSheet.classList.remove("show");
+
+}
+
+overlay.onclick = ()=>{
+
+closeSheets();
+
+};
+
+/* ====================== */
+/* RECEIPT CLOSE */
+/* ====================== */
+
+receiptSheet.addEventListener("click",()=>{
+
+closeSheets();
+
+});
+
+receiptContent.addEventListener("click",(e)=>{
+
+e.stopPropagation();
+
+});
+
+/* ====================== */
+/* DEPOSIT */
+/* ====================== */
+
+document.getElementById("depositBtn")
+.onclick = ()=>{
+
+current = 0;
+
+updateSlider();
+
+};
+
+</script>
+
+</body>
+</html>
